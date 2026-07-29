@@ -6,8 +6,9 @@ export const dynamic = 'force-dynamic'
 export async function GET(request: NextRequest) {
   const url = request.nextUrl
   const channel = url.searchParams.get('channel')
+  const build = url.searchParams.get('build')
 
-  const payload = `bluesky://intent/apply-ota?channel=${channel}`
+  const payload = `bluesky://intent/apply-ota?channel=${channel}&build=${build}`
 
   const qrCode = await QRCode.toBuffer(payload, { width: 1200 })
 
